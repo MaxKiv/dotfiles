@@ -10,8 +10,19 @@ return {
     config = function()
       local harpoon = require('harpoon')
 
-      harpoon:setup()
+      harpoon:setup({
+        settings = {
+          save_on_toggle = false,
+          sync_on_ui_close = false,
+          key = function()
+            return vim.loop.cwd()
+          end,
+        },
+      })
 
+      harpoon:extend(
+        require('harpoon.extensions').builtins.highlight_current_file()
+      )
       local list = function()
         return harpoon:list()
       end
@@ -59,6 +70,10 @@ return {
       vim.keymap.set('n', '<C-l>', function()
         list():select(4)
       end, { desc = 'Goto 4' })
+
+      vim.keymap.set('n', '<C-;>', function()
+        list():select(5)
+      end, { desc = 'Goto 5' })
     end,
   },
 }
