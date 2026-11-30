@@ -1,5 +1,6 @@
 show_startup_tips false
 show_release_notes false
+scroll_mode_sync false
 keybinds clear-defaults=true {
     normal {
         bind "Alt e" { WriteChars "$EDITOR"; Write 13; SwitchToMode "normal"; }
